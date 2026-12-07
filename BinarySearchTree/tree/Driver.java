@@ -35,8 +35,9 @@ public class Driver {
 		//height
 		System.out.println("Height: " + tree.height(tree.root));
 		
-		//delete ????
-		
+		//delete
+		tree.delete(tree.root, 2);
+		tree.inOrderTraversal(tree.root);
 		
 	}
 

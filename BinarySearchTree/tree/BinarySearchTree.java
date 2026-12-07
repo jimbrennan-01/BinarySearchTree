@@ -51,28 +51,29 @@ public class BinarySearchTree {
 	}
 	
 	//****** DELETE ***************************
-	public void delete(int key) {
-		this.root = delete(this.root,key);
+	public Node delete(Node current, int key) {
+	    if(current == null) {
+	        return null;
+	    }
+
+	    if(key < current.key) {
+	        current.left = delete(current.left, key);
+	    } else if(key > current.key) {
+	        current.right = delete(current.right, key);
+	    } else {
+	        if(current.left == null) {
+	            return current.right;
+	        }
+	        if(current.right == null) {
+	            return current.left;
+	        }
+
+	        current.key = findMin(current.right);
+	        current.right = delete(current.right, current.key);
+	    }
+
+	    return current;
 	}
-	
-	private Node delete(Node current, int key){
-		if(current != null) {
-			if(current.left.key == key && current.left.right == null && current.left.left == null) {
-				current.left = null;
-			}
-			if(current.right.key == key && current.right.right == null && current.right.left == null) {
-				current.right = null;
-			}
-			if(current.key > key) {
-				return delete(current.left, key);
-			}else if(current.key < key) {
-				return delete(current.left, key);
-			}
-			
-		}
-		return null;
-	}
-	
 	
 	//****** Find Minimum Key Value ***************************
 	public int findMin(Node node) {
